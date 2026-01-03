@@ -25,7 +25,9 @@ class RouteServiceProvider extends ServiceProvider
     public function boot(): void
     {
         RateLimiter::for('api', function (Request $request) {
-            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+            // Use Firebase UID if available, otherwise use IP
+            $identifier = $request->get('firebase_uid') ?? $request->ip();
+            return Limit::perMinute(60)->by($identifier);
         });
 
         $this->routes(function () {

@@ -15,6 +15,16 @@ use App\Http\Controllers\RelationshipController;
 |
 */
 
+// Handle CORS preflight requests for all API routes
+Route::options('{any}', function () {
+    return response('', 200)
+        ->header('Access-Control-Allow-Origin', 'http://localhost:4200')
+        ->header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH')
+        ->header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, Accept')
+        ->header('Access-Control-Allow-Credentials', 'true')
+        ->header('Access-Control-Max-Age', '3600');
+})->where('any', '.*');
+
 // Family Trees
 Route::prefix('family-trees')->group(function () {
     Route::get('/', [FamilyTreeController::class, 'index']);
@@ -43,4 +53,3 @@ Route::prefix('relationships')->group(function () {
     Route::delete('/{id}', [RelationshipController::class, 'destroy']);
     Route::get('/person/{personId}', [RelationshipController::class, 'getByPerson']);
 });
-
